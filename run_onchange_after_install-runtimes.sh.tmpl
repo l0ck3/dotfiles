@@ -10,4 +10,10 @@ command -v mise >/dev/null || exit 0
 
 echo "==> mise tools changed: installing runtimes..."
 mise install || echo "    Some runtimes failed. Run: mise install"
+
+# Remove what was taken out of the lists. `mise prune` only deletes versions
+# that no config file needs any more, so anything a project's own mise.toml
+# asks for is kept.
+echo "==> Removing runtimes nothing uses any more..."
+mise prune --yes || echo "    Prune failed. Run: mise prune"
 exit 0

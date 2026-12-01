@@ -73,7 +73,7 @@ Check it for tokens first: this repo is public.
 
 `brew install` does not record anything. Add the line to `Brewfile` (every machine) or `Brewfile.<machine>` (this machine type only), and commit.
 
-From then on every machine installs it by itself: `chezmoi apply` and `chezmoi update` run `brew-bundle.sh` whenever a Brewfile has changed, and `mise install` whenever the mise tool lists have changed. Nothing is upgraded or removed automatically. To check by hand:
+From then on every machine installs it by itself: `chezmoi apply` and `chezmoi update` run `brew-bundle.sh` whenever a Brewfile has changed, and `mise install` whenever the mise tool lists have changed. Homebrew packages are never upgraded or removed automatically. mise also deletes tool versions that no config file needs any more (`mise prune`), so removing a tool from the lists removes it from the machine unless a project still asks for it. To check by hand:
 
 ```bash
 ./brew-bundle.sh check     # everything listed is installed
