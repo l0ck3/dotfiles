@@ -1,28 +1,42 @@
 #!/bin/bash
-set -e
+# Sets up a new Mac from nothing:
+#
+#   bash -c "$(curl -fsSL https://raw.githubusercontent.com/l0ck3/dotfiles/main/setup.sh)"
+#
+# Safe to run again: every step skips what is already done.
+set -euo pipefail
 
-REPO="git@github.com:l0ck3/dotfiles.git"
+# HTTPS for the first clone: a new machine has no SSH key yet (they arrive
+# with 1Password). The remote is switched to SSH once the dotfiles are applied.
+REPO="https://github.com/l0ck3/dotfiles.git"
+REPO_SSH="git@github.com:l0ck3/dotfiles.git"
+
+# Homebrew and chezmoi ask questions (sudo password, machine type). Read the
+# answers from the terminal even when this script itself arrives through a pipe.
+exec </dev/tty
 
 echo "==> Installing Homebrew..."
-if ! command -v brew &>/dev/null; then
+if ! command -v brew &>/dev/null && [[ ! -x /opt/homebrew/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  
-  # Add Homebrew to PATH for this session (Apple Silicon)
-  if [[ -f /opt/homebrew/bin/brew ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  fi
 else
   echo "    Homebrew already installed"
 fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 echo "==> Installing chezmoi..."
 brew install chezmoi
 
 echo "==> Applying dotfiles..."
 chezmoi init --apply "$REPO"
+chezmoi git -- remote set-url origin "$REPO_SSH"
 
+# Not fatal: Mac App Store apps fail until you are signed in to the App Store.
 echo "==> Installing Homebrew packages..."
-"$(chezmoi source-path)/brew-bundle.sh" install
+"$(chezmoi source-path)/brew-bundle.sh" install ||
+  echo "    Some packages failed. Fix the cause, then run: $(chezmoi source-path)/brew-bundle.sh"
+
+echo "==> Installing mise runtimes..."
+mise install || echo "    Some runtimes failed. Run: mise install"
 
 # Native installer, not the Homebrew cask: it lives in ~/.local/bin and updates itself.
 echo "==> Installing Claude Code..."
@@ -32,4 +46,9 @@ else
   echo "    Claude Code already installed"
 fi
 
-echo "==> Done! Restart your terminal to apply changes."
+cat <<'DONE'
+
+==> Done. Two things only you can do:
+    1. Sign in to 1Password and enable its SSH agent (Settings > Developer).
+    2. Open a new Ghostty window.
+DONE

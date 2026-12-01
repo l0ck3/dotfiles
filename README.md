@@ -155,15 +155,17 @@ Environment variables and `PATH` are not repeated there. `config.nu` imports the
 
 ## Fresh Install
 
-One command to set up a new machine:
+One command sets up a new Mac from nothing:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/l0ck3/dotfiles/main/setup.sh | bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/l0ck3/dotfiles/main/setup.sh)"
 ```
 
-This installs Homebrew and chezmoi, asks whether the machine is `personal` or `work` and which git email to use, applies the dotfiles, and installs the Homebrew packages for that machine type.
+It installs Homebrew and chezmoi, asks whether the machine is `personal` or `work` and which git email to use, applies the dotfiles, then installs the Homebrew packages for that machine type, the mise runtimes and Claude Code. It is safe to run again.
 
-After setup, optionally apply macOS preferences:
+Two things are left to do by hand: sign in to 1Password and enable its SSH agent (Settings > Developer), and recreate `~/.config/zed/ssh_connections.json` if you want Zed's SSH connections there (see [Private Data](#private-data)).
+
+Optionally, apply the macOS preferences:
 
 ```bash
 bash "$(chezmoi source-path)/macos-defaults.sh"
