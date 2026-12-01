@@ -133,9 +133,12 @@ Nushell is the shell you type in, inside Ghostty and Herdr. zsh is still the sys
 | Where | Setting |
 | --- | --- |
 | Ghostty | `command = /opt/homebrew/bin/nu` in `~/.config/ghostty/config` |
-| Herdr | `terminal.default_shell` in `~/.config/herdr/config.toml` |
+| Herdr app | `shell` in `~/.config/herdr-core/config.toml` |
+| `herdr` CLI | `terminal.default_shell` in `~/.config/herdr/config.toml` |
 
-Remove either line to get zsh back in that app.
+Remove a line to get zsh back in that app.
+
+The prompt is the same in both shells, and `$SHELL` says zsh in both. Nushell shows a cyan `nu` in front of the prompt.
 
 The config is in `~/Library/Application Support/nushell/` (the macOS default location):
 

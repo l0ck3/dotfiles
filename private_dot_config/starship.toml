@@ -13,3 +13,12 @@ command = "echo dotfiles"
 format = "[⚑ $output]($style) "
 style = "bold yellow"
 shell = ["sh", "-c"]
+
+# Names the shell when it is not zsh. Nushell uses the same prompt and keeps
+# $SHELL=/bin/zsh, so without this the two are hard to tell apart.
+[shell]
+disabled = false
+zsh_indicator = ""
+nu_indicator = ">"
+format = "[$indicator]($style)"
+style = "bold cyan"

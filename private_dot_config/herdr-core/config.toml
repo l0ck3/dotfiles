@@ -1,0 +1,4 @@
+# Herdr Core (hc) — the terminals inside the Herdr app.
+# Nushell for new terminals. The system shell ($SHELL) stays zsh.
+# Remove this line to go back to zsh.
+shell = ["/opt/homebrew/bin/nu"]
