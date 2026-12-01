@@ -6,8 +6,8 @@
 # Safe to run again: every step skips what is already done.
 set -euo pipefail
 
-# HTTPS for the first clone: a new machine has no SSH key yet (they arrive
-# with 1Password). The remote is switched to SSH once the dotfiles are applied.
+# Pulling goes over HTTPS: the repo is public, so `chezmoi update` works on any
+# machine, with or without an SSH key. Only pushing uses SSH (1Password agent).
 REPO="https://github.com/l0ck3/dotfiles.git"
 REPO_SSH="git@github.com:l0ck3/dotfiles.git"
 
@@ -28,7 +28,7 @@ brew install chezmoi
 
 echo "==> Applying dotfiles..."
 chezmoi init --apply "$REPO"
-chezmoi git -- remote set-url origin "$REPO_SSH"
+chezmoi git -- remote set-url --push origin "$REPO_SSH"
 
 # Not fatal: Mac App Store apps fail until you are signed in to the App Store.
 echo "==> Installing Homebrew packages..."

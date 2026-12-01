@@ -98,6 +98,8 @@ chezmoi git push
 chezmoi update                               # on the other machine: pull and apply
 ```
 
+Pulling uses HTTPS and needs no key, because the repo is public. Pushing uses SSH, so it needs a machine whose 1Password SSH agent holds a key registered on GitHub.
+
 ## Shell Layout
 
 | File | Read by | Holds |
