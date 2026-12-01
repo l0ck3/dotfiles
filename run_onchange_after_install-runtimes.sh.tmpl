@@ -1,0 +1,13 @@
+#!/bin/bash
+# Runs after `chezmoi apply` / `chezmoi update`, but only when the mise tool
+# lists have changed since the last run.
+#
+# config.toml:        {{ include "private_dot_config/mise/config.toml" | sha256sum }}
+# conf.d/{{ .machine }}.toml: {{ include (printf "private_dot_config/mise/conf.d/%s.toml" .machine) | sha256sum }}
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+command -v mise >/dev/null || exit 0
+
+echo "==> mise tools changed: installing runtimes..."
+mise install || echo "    Some runtimes failed. Run: mise install"
+exit 0

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Runs after `chezmoi apply` / `chezmoi update`, but only when a Brewfile has
+# changed since the last run (chezmoi compares this rendered script, and the
+# hashes below are part of it).
+#
+# Brewfile:           {{ include "Brewfile" | sha256sum }}
+# Brewfile.{{ .machine }}: {{ include (printf "Brewfile.%s" .machine) | sha256sum }}
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+echo "==> Brewfile changed: installing Homebrew packages..."
+# --no-upgrade: install what is missing, leave installed packages at their version.
+# Never fails the apply: a package that cannot install must not block the dotfiles.
+"{{ .chezmoi.sourceDir }}/brew-bundle.sh" install --no-upgrade ||
+  echo "    Some packages failed. Fix the cause, then run: {{ .chezmoi.sourceDir }}/brew-bundle.sh"
+exit 0
