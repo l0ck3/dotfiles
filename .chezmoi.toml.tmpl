@@ -1,0 +1,17 @@
+{{- /* Asked once per machine by `chezmoi init`; the answer is saved in ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $machine := promptChoiceOnce . "machine" "Machine type" (list "personal" "work") -}}
+{{- $email := promptStringOnce . "email" "Git email (the GitHub noreply address keeps the real one out of public commits)" -}}
+# Chezmoi configuration — generated from .chezmoi.toml.tmpl by `chezmoi init`
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[git]
+    # Commit source changes automatically after add / edit / re-add.
+    # autoPush stays off so nothing leaves this machine unreviewed.
+    autoCommit = true
+    autoPush = false
+
+[data]
+    # Selects Brewfile.<machine> and ~/.config/mise/conf.d/<machine>.toml
+    machine = {{ $machine | quote }}
+    # Git commit email (~/.config/git/config)
+    email = {{ $email | quote }}

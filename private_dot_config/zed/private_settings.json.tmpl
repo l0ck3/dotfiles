@@ -1,0 +1,148 @@
+{
+{{- /* SSH hosts and remote project paths are private and this repo is public:
+       they come from an unmanaged local file, never from the repo. */ -}}
+{{- $ssh := joinPath .chezmoi.homeDir ".config/zed/ssh_connections.json" }}
+{{- if stat $ssh }}
+  "ssh_connections": {{ include $ssh | trim | indent 2 | trim }},
+{{- end }}
+  "soft_wrap_indent": "same",
+  "preferred_line_length": 160,
+  "soft_wrap": "editor_width",
+  "inlay_hints": {
+    "show_value_hints": true,
+  },
+  "format_on_save": "on",
+  "use_on_type_format": true,
+  "tasks": {
+    "prefer_lsp": true,
+  },
+  "enable_language_server": true,
+  "linked_edits": true,
+  "completions": {
+    "lsp": true,
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": false,
+    },
+    "lsp_pull_diagnostics": {
+      "enabled": true,
+    },
+  },
+  "document_symbols": "on",
+  "lsp_results_location": "picker",
+  "edit_predictions": {
+    "open_ai_compatible_api": {
+      "prompt_format": "codestral"
+    },
+    "ollama": {
+      "api_url": "http://localhost:11434",
+      "model": "qwen2.5-coder:1.5b",
+      "prompt_format": "qwen",
+      "max_output_tokens": 512,
+    },
+    "mercury": {
+      "prediction_debounce": 100,
+    },
+    "provider": "codestral",
+    "allow_data_collection": "no",
+  },
+  "disable_ai": false,
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "model": "opus",
+        "effort": "medium",
+      },
+      "type": "registry",
+    },
+  },
+  "buffer_font_family": "FiraCode Nerd Font",
+  "agent": {
+    "threads_sidebar": {
+      "position": "right",
+    },
+    "default_model": {
+      "effort": "high",
+      "enable_thinking": true,
+      "model": "deepseek-v4-flash",
+      "provider": "deepseek",
+    },
+    "dock": "right",
+    "model_parameters": [],
+  },
+  "base_keymap": "Zed",
+  "buffer_font_size": 15,
+  "cli_default_open_behavior": "new_window",
+  "code_lens": "menu",
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "context_servers": {},
+  "document_folding_ranges": "on",
+  "file_types": {},
+  "git_panel": {
+    "dock": "left",
+  },
+  "icon_theme": {
+    "dark": "Catppuccin Frappé",
+    "light": "Zed (Default)",
+    "mode": "system",
+  },
+  "language_servers": ["expert"],
+  "minimap": {
+    "show": "auto",
+  },
+  "outline_panel": {
+    "dock": "left",
+  },
+  "project_panel": {
+    "dock": "left",
+  },
+  "semantic_tokens": "combined",
+  "telemetry": {
+    "diagnostics": true,
+    "metrics": true,
+  },
+  "theme": {
+    "dark": "Catppuccin Macchiato",
+    "light": "One Light",
+    "mode": "system",
+  },
+  "ui_font_size": 16,
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["vtsls"],
+    },
+    "Elixir": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "...",
+      ],
+    },
+    "EEx": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "...",
+      ],
+    },
+    "HEEx": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+        "...",
+      ],
+    },
+  },
+}

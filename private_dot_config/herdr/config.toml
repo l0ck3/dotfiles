@@ -1,0 +1,8 @@
+onboarding = false
+
+[ui]
+agent_panel_sort = "spaces"
+
+# Nushell for new panes. The system shell ($SHELL) stays zsh.
+[terminal]
+default_shell = "/opt/homebrew/bin/nu"

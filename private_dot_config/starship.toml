@@ -1,0 +1,15 @@
+command_timeout = 1000
+
+[character]
+success_symbol = "[›](bold green)"
+error_symbol = "[›](bold red)"
+
+# Marks the prompt when $HOME has drifted from the chezmoi source.
+# Inspect with: chezmoi diff. To clear it, see the README: "An app changed its own config".
+[custom.chezmoi]
+description = "dotfile drift indicator"
+when = "chezmoi status 2>/dev/null | grep -q ."
+command = "echo dotfiles"
+format = "[⚑ $output]($style) "
+style = "bold yellow"
+shell = ["sh", "-c"]

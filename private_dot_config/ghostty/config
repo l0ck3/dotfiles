@@ -1,0 +1,72 @@
+# Ghostty Configuration
+# XDG Path: ~/.config/ghostty/config
+# Docs: https://ghostty.org/docs/config
+
+# Theme & Appearance
+theme = Catppuccin Macchiato
+background-opacity = 0.95
+window-colorspace = display-p3
+# Optional: makes the padding look uniform on all sides
+window-padding-balance = false
+
+# Window
+window-save-state = always
+maximize = true
+window-decoration = false
+window-padding-x = 0
+window-padding-y = 2
+
+macos-titlebar-style = tabs
+
+# Font
+font-family = "FiraCode Nerd Font Mono"
+font-size = 13
+
+# Mouse & Interaction
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = 2
+confirm-close-surface = true
+
+# Shell — Nushell as the session shell. The system shell ($SHELL) stays zsh.
+# Remove this line to go back to zsh.
+command = /opt/homebrew/bin/nu
+
+# Shell Integration
+shell-integration-features = no-cursor,sudo,no-title
+
+# --- Keybindings ---
+
+# Custom Text Inputs
+# keybind = shift+enter=text:\n
+
+# Unbind CMD+... keys so they will be forwarded to Zellij
+# keybind = command+t=unbind
+# keybind = command+n=unbind
+# keybind = command+c=unbind
+# keybind = command+w=unbind
+# keybind = command+d=unbind
+# keybind = command+shift+d=unbind
+# keybind = command+opt+left=unbind
+# keybind = command+opt+right=unbind
+# keybind = command+shift+left=unbind
+# keybind = command+shift+down=unbind
+# keybind = command+shift+up=unbind
+# keybind = command+shift+right=unbind
+# keybind = command+digit_1=unbind
+# keybind = command+digit_2=unbind
+# keybind = command+digit_3=unbind
+# keybind = command+digit_4=unbind
+# keybind = command+digit_5=unbind
+# keybind = command+digit_6=unbind
+# keybind = command+digit_7=unbind
+# keybind = command+digit_8=unbind
+# keybind = command+digit_9=unbind
+# keybind = command+1=unbind
+# keybind = command+2=unbind
+# keybind = command+3=unbind
+# keybind = command+4=unbind
+# keybind = command+5=unbind
+# keybind = command+6=unbind
+# keybind = command+7=unbind
+# keybind = command+8=unbind
+# keybind = command+9=unbind

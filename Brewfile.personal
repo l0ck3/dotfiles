@@ -1,0 +1,49 @@
+# Homebrew packages installed only on personal machines.
+# Shared packages live in Brewfile. Install with: ./brew-bundle.sh
+
+# Taps
+
+tap "meta/fb", "https://github.com/meta/homebrew-fb.git"
+tap "runware/tap"
+tap "phasehq/cli", trusted: true
+
+# CLI Tools
+
+brew "expert"
+brew "meta/fb/idb-cli", trusted: true
+brew "meta/fb/idb-companion", trusted: true
+brew "phasehq/cli/phase"
+
+# Applications
+
+cask "ardia"
+cask "brave-browser"
+cask "cap"
+cask "discord"
+cask "guitar-pro"
+cask "herdr-app"
+cask "jump-desktop"
+cask "kdrive"
+cask "linear"
+cask "livebook"
+cask "localsend"
+cask "nordvpn"
+cask "notion-calendar"
+cask "obsidian"
+cask "pen"
+cask "perplexity"
+cask "postgres-app"
+cask "raycast"
+cask "setapp"
+cask "sidequest"
+cask "superwhisper"
+cask "tailscale-app"
+cask "vlc"
+cask "runware/tap/runware", trusted: true
+
+# Installed by hand (no Homebrew cask): Grass, Lumina, Meta Quest Virtual Display.
+# Setapp apps (Bartender, BusyCal, CleanMyMac, Dropzone, One Switch, TablePlus) are managed by Setapp.
+
+# Mac App Store apps
+
+mas "iMovie", id: 408981434

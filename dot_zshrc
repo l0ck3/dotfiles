@@ -1,0 +1,16 @@
+# Interactive shells. This file only loads the fragments in ~/.config/zsh,
+# in name order (10-history, 20-completion, ...). Environment variables and
+# PATH live in ~/.zprofile.
+
+# Non-login interactive shells started from a clean environment never read
+# ~/.zprofile; load it so PATH and Homebrew are set before the fragments.
+[[ -n $HOMEBREW_PREFIX ]] || source "${ZDOTDIR:-$HOME}/.zprofile"
+
+for fragment in "${XDG_CONFIG_HOME:-$HOME/.config}"/zsh/*.zsh(N); do
+  source "$fragment"
+done
+unset fragment
+
+# Machine-local additions, not managed by chezmoi. Installers that append
+# to ~/.zshrc cause drift — move their lines here instead.
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

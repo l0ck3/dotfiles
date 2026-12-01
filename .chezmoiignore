@@ -1,0 +1,27 @@
+# Repo meta-files — not dotfiles, must never be installed into $HOME
+README.md
+Brewfile
+Brewfile.*
+brew-bundle.sh
+setup.sh
+macos-defaults.sh
+
+# Agent/tool working directories
+.omc/
+.sisyphus/
+.claude/
+
+# Per-machine files — only this machine type's file is installed:
+#   mise tools            .config/mise/conf.d/<machine>.toml
+#   shell environment     .config/zsh/env/<machine>.zsh
+#   interactive fragments .config/zsh/NN-<machine>.zsh
+{{ if ne .machine "personal" -}}
+.config/mise/conf.d/personal.toml
+.config/zsh/env/personal.zsh
+.config/zsh/*-personal.zsh
+{{ end -}}
+{{ if ne .machine "work" -}}
+.config/mise/conf.d/work.toml
+.config/zsh/env/work.zsh
+.config/zsh/*-work.zsh
+{{ end -}}

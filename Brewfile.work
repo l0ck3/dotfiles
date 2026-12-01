@@ -1,0 +1,2 @@
+# Homebrew packages installed only on work machines.
+# Shared packages live in Brewfile. Install with: ./brew-bundle.sh

@@ -1,0 +1,29 @@
+# Login shells: environment only (PATH, exported variables).
+# Read once per terminal session, before ~/.zshrc. Interactive setup
+# (completion, prompt, aliases) lives in ~/.config/zsh/*.zsh.
+
+# Homebrew
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+
+# PATH — kept here, not in ~/.zshenv: macOS /etc/zprofile (path_helper)
+# runs after .zshenv and would push these entries to the back.
+typeset -U path
+path=("$HOME/.bun/bin" "$HOME/.local/bin" $path)
+
+# 1Password SSH agent
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
+# Editor — --wait makes git commit and `chezmoi edit --apply` block until the tab is closed
+export EDITOR="zed --wait"
+export VISUAL="$EDITOR"
+
+# Per-machine environment: chezmoi installs only this machine type's file
+# (env/personal.zsh or env/work.zsh — see .chezmoiignore).
+for envfile in "${XDG_CONFIG_HOME:-$HOME/.config}"/zsh/env/*.zsh(N); do
+  source "$envfile"
+done
+unset envfile
