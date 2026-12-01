@@ -1,2 +1,7 @@
 [tools]
+
+bun = "latest"
+node = "latest"
 portless = "latest"
+python = "latest"
+uv = "latest"
