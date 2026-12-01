@@ -197,7 +197,7 @@ Some configs are templates (`.tmpl`) instead: `~/.config/git/config` uses `{{ .e
 
 This repo is public. Host names, user names on other machines and project paths must not be committed.
 
-Commits to this repo always use the GitHub noreply address, set by a script at apply time and only for this repo. The email you give `chezmoi init` (a work address, for example) applies to every other repo on the machine.
+This is about file contents. The author email on commits is whatever `chezmoi init` was given on that machine.
 
 Zed's SSH connections are the one case so far. They live in `~/.config/zed/ssh_connections.json`, a local file that chezmoi does not manage; the settings template reads it at apply time and leaves the key out when the file is missing. On a new machine, create that file by hand (a JSON array, the value of Zed's `ssh_connections` setting).
 

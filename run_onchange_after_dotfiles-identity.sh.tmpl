@@ -1,5 +1,0 @@
-#!/bin/bash
-# This repo is public, so its commits use the GitHub noreply address on every
-# machine. The setting is local to this repo: the email asked by `chezmoi init`
-# (~/.config/git/config) stays in force everywhere else.
-git -C "{{ .chezmoi.sourceDir }}" config user.email "551294+l0ck3@users.noreply.github.com"

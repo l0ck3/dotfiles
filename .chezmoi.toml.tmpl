@@ -1,6 +1,6 @@
 {{- /* Asked once per machine by `chezmoi init`; the answer is saved in ~/.config/chezmoi/chezmoi.toml */ -}}
 {{- $machine := promptChoiceOnce . "machine" "Machine type" (list "personal" "work") -}}
-{{- $email := promptStringOnce . "email" "Git email (the GitHub noreply address keeps the real one out of public commits)" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
 # Chezmoi configuration — generated from .chezmoi.toml.tmpl by `chezmoi init`
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 
