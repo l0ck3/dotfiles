@@ -1,3 +1,4 @@
 # mise tools installed only on work machines.
 # Shared tools live in ~/.config/mise/config.toml.
 [tools]
+node = "latest"

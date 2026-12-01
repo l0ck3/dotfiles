@@ -1,12 +1,2 @@
 [tools]
-bun = "1.4"
-elixir = "latest"
-erlang = "latest"
-"github:can1357/oh-my-pi" = "latest"
-go = "latest"
-node = "latest"
 portless = "latest"
-python = "latest"
-sqlite = "latest"
-supabase = "latest"
-uv = "latest"
