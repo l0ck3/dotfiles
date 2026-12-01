@@ -5,6 +5,25 @@
 {{- if stat $ssh }}
   "ssh_connections": {{ include $ssh | trim | indent 2 | trim }},
 {{- end }}
+  // Installed automatically on a new machine. The themes and icon theme below
+  // come from extensions, so without this Zed falls back to its defaults.
+  "auto_install_extensions": {
+    "astro": true,
+    "baml": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "dockerfile": true,
+    "elixir": true,
+    "emmet": true,
+    "env": true,
+    "git-firefly": true,
+    "html": true,
+    "kdl": true,
+    "liquid": true,
+    "log": true,
+    "ruby": true,
+    "toml": true,
+  },
   "soft_wrap_indent": "same",
   "preferred_line_length": 160,
   "soft_wrap": "editor_width",
